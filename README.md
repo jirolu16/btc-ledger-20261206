@@ -17,8 +17,8 @@ bounty, $50 in USDC.
 Cash by default. It buys only a confirmed dip (at least 1.00% below the 6-hour
 high, with a bounce candle) while the asset still trades above its 30-hour
 average, in 30% slices of total holdings, and rides the position with a 1.00%
-stop-loss under the fill price and a 4.00% trailing stop. No fixed take-profit,
-no churning: 7 trades on the practice window. See
+stop-loss under the fill price and a 5.00% trailing stop. No fixed take-profit,
+no churning: 5 trades on the practice window. See
 [STRATEGY.md](STRATEGY.md) for the full description.
 
 ## Run
@@ -29,8 +29,8 @@ node main.ts
 
 The bot reads one JSON candle line per 15-minute step on stdin and writes one
 JSON decision per line on stdout. Node 22 or later, no dependencies, no
-network. Practice window score with the kit's `grade-local`: ~1.034 BTC
-(final ~1.054 BTC, worst drawdown ~1.9%, 7 trades).
+network. Practice window score with the kit's `grade-local`: 1,051,692,448,621
+pBTC (final 1.0735 BTC, worst drawdown 2.03%, 5 trades).
 
 ## Referral
 

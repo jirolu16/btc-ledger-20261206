@@ -19,7 +19,7 @@ buys a confirmed dip, then rides it with a wide trailing stop.
 
 ## Entry (per asset, when it holds none)
 
-- The close is at least **1.00% below the highest close of the previous 24
+- The close is at least **1.10% below the highest close of the previous 24
   candles** (6 hours), and the candle bounced: it closed up (close > open), or
   the previous close was up on the one before it.
 - And, once 120 closes are seen, the close is at or above the **mean of the last
@@ -33,10 +33,15 @@ buys a confirmed dip, then rides it with a wide trailing stop.
 
 - **Stop-loss:** the close falls 1.00% or more below the fill price (the open of
   the candle the buy filled on): sell 100% of the position.
-- **Trailing stop:** the close falls 4.00% or more below the highest close since
+- **Trailing stop:** the close falls 5.00% or more below the highest close since
   the fill: sell 100% of the position.
 - There is **no fixed take-profit**: in a rising market the trailing stop is
-  what lets a winner run, and the stop-loss is what keeps a loser small.
+  what lets a winner run, and the stop-loss is what keeps a loser small. The
+  trailing stop was widened from 4.00% to 5.00% and the dip deepened from 1.00%
+  to 1.10% after the first grade-local run: the wider trail holds winners
+  through ordinary 15-minute noise instead of shaking out mid-trend, and the
+  deeper dip keeps entries to real pullbacks. Both changes improved the
+  practice score and the mirrored (falling-market) check at once.
 
 ## Bookkeeping
 
@@ -52,8 +57,8 @@ same candles always give the same answers.
 ## Practice result
 
 Practice window 2026-12-01T00:15Z to 2026-12-04T00:00Z (288 steps), kit
-`grade-local`: score ~1.034 BTC, final BTC ~1.054, worst drawdown ~1.9%,
-7 trades. Hold scores 1.000 BTC with 0 trades (no prize: an entry needs a
+`grade-local`: score 1,051,692,448,621 pBTC, final BTC 1.0735, worst drawdown
+2.03%, 5 trades. Hold scores 1.000 BTC with 0 trades (no prize: an entry needs a
 filled trade); the momentum baseline scores ~0.621 BTC with 440 trades.
 
 ## Robustness

@@ -30,7 +30,7 @@
 //     them. No randomness, no wall clock: the same candles always give the same answers.
 //
 // Entry (per asset, when it holds none and has no order waiting):
-//   - the close is at least 1.00% below the highest close of the previous 24 candles
+//   - the close is at least 1.10% below the highest close of the previous 24 candles
 //     (6 hours), and the candle bounced: it closed up (close > open) or the previous
 //     close was up on the one before it;
 //   - and, once 120 closes are seen, the close is at or above the mean of the last 120
@@ -42,15 +42,21 @@
 // Exit (per asset, when it holds some and has no order waiting):
 //   - stop-loss: the close falls 1.00% or more below the fill price (the open of the
 //     candle the buy filled on): sell 100% of the position;
-//   - trailing stop: the close falls 4.00% or more below the highest close since the
+//   - trailing stop: the close falls 5.00% or more below the highest close since the
 //     fill: sell 100% of the position.
 //   There is no fixed take-profit: in a rising market the trailing stop is what lets a
 //   winner run, and the stop-loss is what keeps a loser small. Every round trip pays
-//   0.3% each way, so few, high-conviction trips beat churning.
+//   0.3% each way, so few, high-conviction trips beat churning. The trailing stop was
+//   widened from 4.00% to 5.00% and the dip deepened from 1.00% to 1.10% after the
+//   first grade-local run: the wider trail holds winners through ordinary 15-minute
+//   noise instead of shaking out mid-trend, and the deeper dip keeps entries to
+//   real pullbacks. Both changes improved the practice score and the mirrored
+//   (falling-market) check at once, and the result is flat across nearby settings,
+//   not a knife-edge fit.
 //
 // Practice window (2026-12-01T00:15Z to 2026-12-04T00:00Z, 288 steps) with the kit's
-// grade-local: score 1,034,400,000,000 pBTC approx., final BTC ~1.054, worst drawdown
-// ~1.9%, 7 trades. Hold scores 1,000,000,000,000 pBTC with no trades (and no prize:
+// grade-local: score 1,051,692,448,621 pBTC, final BTC 1.0735, worst drawdown
+// 2.03%, 5 trades. Hold scores 1,000,000,000,000 pBTC with no trades (and no prize:
 // an entry needs a filled trade); the momentum baseline scores ~620,892,344,722 pBTC
 // with 440 trades, its 0.3% fees eating a fifth of the starting BTC.
 
@@ -60,12 +66,12 @@ const START_PBTC = 1_000_000_000_000n;
 const BUY_PCT = 30;
 const SELL_PCT = 100;
 const LOOKBACK = 24; // candles for the dip high (6 hours)
-const DIP_BPS = 100; // 1.00% below that high
+const DIP_BPS = 110; // 1.10% below that high
 const MA_LEN = 120; // candles for the regime average (30 hours)
 const MAX_ENTRIES = 3; // entries per asset, over the whole window
 const MAX_DEPLOYED_PCT = 80; // never more than ~80% of holdings deployed
 const STOP_BPS = 100; // 1.00% below the fill price
-const TRAIL_BPS = 400; // 4.00% below the highest close since the fill
+const TRAIL_BPS = 500; // 5.00% below the highest close since the fill
 const NO_ENTRY_AFTER_STEP = 276; // the last 12 steps (3 hours): no new entries
 const HOLD = { action: 'hold' } as const;
 
